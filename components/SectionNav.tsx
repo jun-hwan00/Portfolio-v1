@@ -63,15 +63,15 @@ export default function SectionNav() {
                 <span
                   className={
                     isActive
-                      ? "h-2.5 w-2.5 rounded-full bg-blue-600 transition-colors"
-                      : "h-2 w-2 rounded-full border border-neutral-300 bg-transparent transition-colors group-hover:border-neutral-400"
+                      ? "h-2.5 w-2.5 rounded-full bg-blue transition-colors"
+                      : "h-2 w-2 rounded-full border border-gray bg-transparent transition-colors group-hover:border-gray"
                   }
                 />
                 <span
                   className={
                     isActive
                       ? "text-sm font-semibold text-neutral-900"
-                      : "text-sm font-normal text-neutral-400 transition-colors group-hover:text-neutral-600"
+                      : "text-sm font-normal text-gray transition-colors group-hover:text-neutral-900"
                   }
                 >
                   {section.label}

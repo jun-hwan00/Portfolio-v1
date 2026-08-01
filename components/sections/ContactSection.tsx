@@ -7,7 +7,7 @@ export default function ContactSection() {
       <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
         Thank you
       </h2>
-      <p className="mt-6 max-w-md text-base text-neutral-500 sm:text-lg">
+      <p className="mt-6 max-w-md text-base text-gray sm:text-lg">
         마무리 멘트가 들어갈 자리입니다.
       </p>
       <a

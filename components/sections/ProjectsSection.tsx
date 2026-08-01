@@ -1,16 +1,41 @@
+import { projects } from "@/lib/data/projects";
+import Accordion from "@/components/Accordion";
+
 export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="flex h-screen w-full snap-start flex-col items-center justify-center px-6 text-center sm:px-10 lg:px-24"
+      className="flex h-screen w-full snap-start flex-col items-center justify-center overflow-y-auto px-6 text-center sm:px-10 lg:px-24"
     >
-      <p className="text-sm font-medium text-accent">프로젝트 상세</p>
+      <p className="text-sm font-medium text-blue">프로젝트 상세</p>
       <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
         Projects
       </h2>
-      <p className="mt-6 max-w-md text-base text-neutral-500 sm:text-lg">
-        프로젝트 내용이 들어갈 자리입니다.
-      </p>
+
+      <div className="mt-12 w-full max-w-2xl space-y-4 text-left">
+        {projects.map((project) => (
+          <div
+            key={project.title}
+            className="rounded-xl border border-neutral-200 p-5"
+          >
+            <Accordion
+              summary={
+                <span>
+                  <span className="font-semibold text-neutral-900">
+                    {project.title}
+                  </span>{" "}
+                  <span className="text-xs text-gray">
+                    {project.company} · {project.period}
+                  </span>
+                  <p className="mt-1 text-sm text-gray">{project.summary}</p>
+                </span>
+              }
+            >
+              {project.details}
+            </Accordion>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
