@@ -6,18 +6,18 @@ export interface Skill {
 
 export const skills: Skill[] = [
   {
-    title: "핵심역량 제목 1",
-    description: "핵심역량 설명이 들어갈 자리입니다.",
+    title: "확장 가능한 프론트엔드 구조 설계",
+    description: "확장성 관련 설명이 들어갈 자리입니다.",
+    icons: ["/icons/react.svg", "/icons/javascript.svg", "/icons/typescript.svg", "/icons/nextjs.svg"],
+  },
+  {
+    title: "수치로 증명하는 성능 개선",
+    description: "성능/수치 관련 설명이 들어갈 자리입니다.",
     icons: [],
   },
   {
-    title: "핵심역량 제목 2",
-    description: "핵심역량 설명이 들어갈 자리입니다.",
-    icons: [],
-  },
-  {
-    title: "핵심역량 제목 3",
-    description: "핵심역량 설명이 들어갈 자리입니다.",
+    title: "직군 간 협업과 커뮤니케이션",
+    description: "협업 관련 설명이 들어갈 자리입니다.",
     icons: [],
   },
 ];
