@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { sections, type SectionId } from "@/lib/sections";
+import { useLanguage } from "@/lib/LanguageContext";
+import { sectionLabels } from "@/lib/i18n";
 
 export default function SectionNav() {
+  const { language } = useLanguage();
   const [activeId, setActiveId] = useState<SectionId>(sections[0].id);
   const isClickScrolling = useRef(false);
 
@@ -86,7 +89,7 @@ export default function SectionNav() {
                         : "text-sm font-normal text-gray transition-colors group-hover:text-blue"
                     }
                   >
-                    {section.label}
+                    {sectionLabels[language][section.id]}
                   </span>
                 </button>
               </li>

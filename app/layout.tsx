@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import SectionNav from "@/components/SectionNav";
+import TopBar from "@/components/TopBar";
+import { LanguageProvider } from "@/lib/LanguageContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,9 +32,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white font-sans text-neutral-900">
-        <Header />
-        <SectionNav />
-        {children}
+        <LanguageProvider>
+          <Header />
+          <SectionNav />
+          <TopBar />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

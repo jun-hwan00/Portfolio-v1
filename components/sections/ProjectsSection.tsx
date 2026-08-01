@@ -7,9 +7,9 @@ export default function ProjectsSection() {
       id="projects"
       className="flex h-screen w-full snap-start flex-col items-center justify-center overflow-y-auto px-6 text-center sm:px-10 lg:px-24"
     >
-      <p className="text-sm font-medium text-blue">프로젝트 상세</p>
-      <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-        Projects
+      <p className="text-xl font-medium text-blue">프로젝트 상세</p>
+      <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
+        주요 프로젝트의 세부 사항을 확인해보세요
       </h2>
 
       <div className="mt-12 w-full max-w-2xl space-y-4 text-left">
