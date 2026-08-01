@@ -16,11 +16,11 @@ export default function Accordion({ summary, children }: AccordionProps) {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        className="flex w-full items-center justify-between gap-4 text-left"
+        className="group flex w-full items-center justify-between gap-4 text-left"
       >
         {summary}
         <span
-          className={`shrink-0 text-gray transition-transform ${
+          className={`shrink-0 text-gray transition-all group-hover:text-blue ${
             isOpen ? "rotate-180" : ""
           }`}
         >

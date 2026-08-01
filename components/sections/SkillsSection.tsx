@@ -6,9 +6,9 @@ export default function SkillsSection() {
       id="skills"
       className="flex h-screen w-full snap-start flex-col items-center justify-center px-6 text-center sm:px-10 lg:px-24"
     >
-      <p className="text-sm font-medium text-blue">핵심역량</p>
-      <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-        Skills
+      <p className="text-xl font-medium text-blue">핵심역량</p>
+      <h2 className="mt-4 text-sm font-bold tracking-tight text-neutral-900 sm:text-3xl">
+        확장 가능하게 설계하며, 측정해 개선합니다.
       </h2>
 
       <div className="mt-12 grid w-full max-w-5xl gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">

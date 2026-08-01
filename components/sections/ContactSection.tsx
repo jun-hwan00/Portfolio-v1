@@ -14,7 +14,7 @@ export default function ContactSection() {
         href="https://github.com/"
         target="_blank"
         rel="noreferrer"
-        className="mt-8 text-sm font-semibold text-neutral-900 underline underline-offset-4"
+        className="mt-8 text-sm font-semibold text-neutral-900 underline underline-offset-4 transition-colors hover:text-blue"
       >
         GitHub 바로가기
       </a>
