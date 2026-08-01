@@ -2,9 +2,9 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="flex h-screen w-full snap-start flex-col items-start justify-center px-6 sm:px-10 lg:px-24"
+      className="flex h-screen w-full snap-start flex-col items-center justify-center px-6 text-center sm:px-10 lg:px-24"
     >
-      <p className="text-sm font-medium text-neutral-400">핵심역량</p>
+      <p className="text-sm font-medium text-accent">핵심역량</p>
       <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
         Skills
       </h2>

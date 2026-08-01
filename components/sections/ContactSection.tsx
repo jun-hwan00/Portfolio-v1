@@ -2,7 +2,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="flex h-screen w-full snap-start flex-col items-start justify-center px-6 sm:px-10 lg:px-24"
+      className="flex h-screen w-full snap-start flex-col items-center justify-center px-6 text-center sm:px-10 lg:px-24"
     >
       <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
         Thank you
