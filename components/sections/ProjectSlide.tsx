@@ -76,7 +76,7 @@ export default function ProjectSlide({
   return (
     <section
       id={sectionId}
-      className="flex h-screen w-full snap-start flex-col justify-center gap-10 overflow-y-auto px-6 py-24 sm:px-10 lg:flex-row lg:items-center lg:gap-16 lg:px-24"
+      className="flex h-screen w-full snap-start flex-col justify-center gap-10 px-6 py-24 sm:px-10 lg:flex-row lg:items-center lg:gap-16 lg:px-24"
     >
       <div className="w-full text-left lg:w-1/2">
         <p className="text-xs text-gray">
