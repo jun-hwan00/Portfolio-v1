@@ -1,9 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { sections, type SectionId } from "@/lib/sections";
+import {
+  sections,
+  slideElementIds,
+  resolveNavSectionId,
+  type SectionId,
+} from "@/lib/sections";
 import { useLanguage } from "@/lib/LanguageContext";
-import { sectionLabels } from "@/lib/i18n";
+import { fixedSectionLabels } from "@/lib/i18n";
+
+function getSectionLabel(
+  section: { id: SectionId; label: string },
+  language: keyof typeof fixedSectionLabels
+) {
+  if (section.id === "intro" || section.id === "skills" || section.id === "contact") {
+    return fixedSectionLabels[language][section.id];
+  }
+  return section.label;
+}
 
 export default function SectionNav() {
   const { language } = useLanguage();
@@ -11,8 +26,8 @@ export default function SectionNav() {
   const isClickScrolling = useRef(false);
 
   useEffect(() => {
-    const elements = sections
-      .map((section) => document.getElementById(section.id))
+    const elements = slideElementIds
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
@@ -24,7 +39,7 @@ export default function SectionNav() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
         if (visible) {
-          setActiveId(visible.target.id as SectionId);
+          setActiveId(resolveNavSectionId(visible.target.id));
         }
       },
       { threshold: 0.6 }
@@ -35,7 +50,9 @@ export default function SectionNav() {
   }, []);
 
   const handleClick = (id: SectionId) => {
-    const target = document.getElementById(id);
+    const target =
+      document.getElementById(id) ??
+      document.getElementById(`${id}-0`);
     if (!target) return;
 
     isClickScrolling.current = true;
@@ -89,7 +106,7 @@ export default function SectionNav() {
                         : "text-sm font-normal text-gray transition-colors group-hover:text-blue"
                     }
                   >
-                    {sectionLabels[language][section.id]}
+                    {getSectionLabel(section, language)}
                   </span>
                 </button>
               </li>
