@@ -74,14 +74,14 @@ export default function SectionNav() {
       className="fixed right-8 top-1/2 z-40 hidden -translate-y-1/2 md:block lg:right-12"
     >
       <div className="relative flex flex-col gap-6">
-        <div className="absolute left-0 top-1 bottom-1 w-px bg-gray/30">
+        <div className="absolute left-0 top-1 bottom-1 w-1 overflow-hidden rounded-full bg-gray/20">
           <div
-            className="absolute left-0 top-0 w-px bg-blue transition-all duration-300"
+            className="absolute left-0 top-0 w-full rounded-full bg-blue transition-all duration-300 ease-out"
             style={{ height: `${progressPercent}%` }}
           />
         </div>
 
-        <ul className="flex flex-col gap-6 pl-4">
+        <ul className="flex flex-col gap-6 pl-5">
           {sections.map((section) => {
             const isActive = section.id === activeId;
             return (
