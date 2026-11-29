@@ -21,7 +21,6 @@ export const skills: Skill[] = [
       "화면 구현부터 API 연동, 상태 관리까지 서비스 기능을 끝까지 구현합니다.",
     evidence: [
       { text: "이메일 인증·세션·AI 파싱 API 연동", tag: "PERTINEO" },
-      { text: "지도 코스 편집과 다중 장소 병렬 조회", tag: "PLAZA" },
       { text: "SQLD 보유, 관계형 DB 이해", highlight: "SQLD", tag: "자격증" },
     ],
     icons: [
@@ -44,12 +43,8 @@ export const skills: Skill[] = [
         tag: "PERTINEO",
       },
       {
-        text: "세션 충돌 해결로 인증 완료 전환율 61.7%",
+        text: "인증 오류 해결로 인증 완료 전환율 47% → 61.7%",
         highlight: "61.7%",
-        tag: "PERTINEO",
-      },
-      {
-        text: "GA4·Search Console로 사용 데이터 수집 및 피드백 반영",
         tag: "PERTINEO",
       },
     ],
@@ -70,11 +65,6 @@ export const skills: Skill[] = [
         text: "PM·BE·FE·디자이너 협업, 최우수상 수상",
         highlight: "최우수상",
         tag: "SWYP",
-      },
-      {
-        text: "Claude API 교육 수료, AI 코딩 도구 활용",
-        highlight: "Claude API",
-        tag: "Anthropic",
       },
     ],
     icons: ["/icons/github.svg", "/icons/jira.svg", "/icons/slack.svg"],
