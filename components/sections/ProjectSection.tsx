@@ -18,7 +18,7 @@ export default function ProjectSection({
 
   const overview = project.slides.find((slide) => slide.type === "overview");
   const detailSlides = project.slides.filter(
-    (slide): slide is DetailSlideData => slide.type !== "overview"
+    (slide): slide is DetailSlideData => slide.type !== "overview",
   );
 
   if (!overview) return null;
@@ -26,30 +26,30 @@ export default function ProjectSection({
   return (
     <section
       id={`project-${project.slug}`}
-      className="flex h-screen w-full snap-start flex-col justify-center gap-8 px-6 py-20 sm:px-10 md:pr-48 lg:pl-24 lg:pr-60"
+      className="flex h-screen w-full snap-start flex-col justify-center px-6 py-20 sm:px-10 md:pr-48 lg:pl-24 lg:pr-56 xl:px-56"
     >
-      {projectNumber === 1 && (
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
         <p className="text-center text-2xl font-medium text-blue">
           프로젝트 상세
         </p>
-      )}
 
-      <ProjectOverview
-        project={project}
-        slide={overview}
-        projectNumber={projectNumber}
-        action={
-          detailSlides.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setIsDetailOpen(true)}
-              className="w-full rounded-full bg-blue px-8 py-4 text-base font-semibold text-white shadow-lg shadow-blue/20 transition-colors hover:bg-navy sm:w-auto sm:min-w-64"
-            >
-              프로젝트 살펴보기 →
-            </button>
-          )
-        }
-      />
+        <ProjectOverview
+          project={project}
+          slide={overview}
+          projectNumber={projectNumber}
+          action={
+            detailSlides.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsDetailOpen(true)}
+                className="w-full rounded-full bg-blue px-8 py-4 text-base font-semibold text-white shadow-lg shadow-blue/20 transition-colors hover:bg-navy sm:w-auto sm:min-w-64"
+              >
+                프로젝트 살펴보기 →
+              </button>
+            )
+          }
+        />
+      </div>
 
       {isDetailOpen && (
         <ProjectDetailModal
