@@ -21,12 +21,11 @@ export const skills: Skill[] = [
       "화면 구현부터 API 연동, 상태 관리까지 서비스 기능을 끝까지 구현합니다.",
     evidence: [
       { text: "이메일 인증·세션·AI 파싱 API 연동", tag: "PERTINEO" },
-      { text: "SQLD 보유, 관계형 DB 이해", highlight: "SQLD", tag: "자격증" },
+      { text: "FSD 구조 설계와 공용 레이아웃 템플릿화", highlight: "FSD", tag: "PLAZA · PERTINEO" },
     ],
     icons: [
       "/icons/react.svg",
       "/icons/typescript.svg",
-      "/icons/zustand.svg",
       "/icons/nextjs.svg",
     ],
     iconLayout: "main-with-badges",
@@ -53,7 +52,7 @@ export const skills: Skill[] = [
   },
   {
     label: "COLLABORATION",
-    title: "현업과 함께 정의하고 만듭니다",
+    title: "함께 정의하고 만듭니다",
     description:
       "현업 부서, 다른 직군과 소통하며 요구사항을 기능으로 옮깁니다.",
     evidence: [
@@ -62,9 +61,8 @@ export const skills: Skill[] = [
         tag: "PERTINEO",
       },
       {
-        text: "PM·BE·FE·디자이너 협업, 최우수상 수상",
-        highlight: "최우수상",
-        tag: "SWYP",
+        text: "PM·BE·디자이너와 협업해 모임 장소 추천 서비스 구현",
+        tag: "PLAZA",
       },
     ],
     icons: ["/icons/github.svg", "/icons/jira.svg", "/icons/slack.svg"],

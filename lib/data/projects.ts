@@ -198,7 +198,7 @@ function InputPageLayout({ children }) {
         type: "overview",
         summary:
           "모임 구성원들의 출발지와 선호 장소 유형을 입력하면, 동선상 합리적인 중간 지역과 장소 코스를 추천해 주는 서비스입니다.",
-        role: "프론트엔드 개발 (전체 커밋 73개 중 58개)",
+        role: "프론트엔드 개발 · 구조 설계 (모임 생성 플로우, 지도 코스 편집, 공유)",
         team: "PM · BE · FE · 디자이너",
         stack: [
           "React 18",
@@ -210,11 +210,10 @@ function InputPageLayout({ children }) {
           "Naver Maps",
         ],
         metrics: [
-          { value: "최우수상", label: "SWYP 웹 10기" },
-          { value: "58 / 73", label: "본인 커밋" },
           { value: "6단계", label: "모임 생성 플로우" },
+          { value: "FSD", label: "계층형 구조 설계" },
+          { value: "2건", label: "핵심 문제 해결" },
         ],
-        badge: "SWYP 웹 10기 최우수상",
       },
       {
         type: "details",
