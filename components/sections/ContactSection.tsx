@@ -5,7 +5,7 @@ export default function ContactSection() {
       className="flex h-screen w-full snap-start flex-col items-center justify-center px-6 text-center sm:px-10 lg:px-24"
     >
       <h2 className="mt-4 text-4xl font-bold leading-relaxed tracking-tight text-neutral-900 sm:text-3xl">
-        감사합니다,
+        <span className="text-blue">감사합니다,</span>
         <br />
         궁금하신 부분은
         <br />
