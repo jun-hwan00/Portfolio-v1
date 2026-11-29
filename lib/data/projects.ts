@@ -80,7 +80,7 @@ export const projects: Project[] = [
           { value: "1.7천+", label: "페이지 조회" },
           { value: "61.7%", label: "인증 완료 전환율" },
         ],
-        badge: "학교 공식 서비스 · pertineo.khu.ac.kr",
+        badge: "경희대학교 공식 서비스 · pertineo.khu.ac.kr",
       },
       {
         type: "details",
@@ -190,7 +190,7 @@ function InputPageLayout({ children }) {
   {
     slug: "plaza",
     title: "PLAZA",
-    company: "SWYP 웹 10기 팀 프로젝트",
+    company: "SWYP 팀 프로젝트",
     period: "2025.07 - 2025.12",
     repoUrl: "https://github.com/jun-hwan00/Plaza",
     slides: [

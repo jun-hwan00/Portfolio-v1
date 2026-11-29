@@ -21,7 +21,7 @@ export const skills: Skill[] = [
       "화면 구현부터 API 연동, 상태 관리까지 서비스 기능을 끝까지 구현합니다.",
     evidence: [
       { text: "이메일 인증·세션·AI 파싱 API 연동", tag: "PERTINEO" },
-      { text: "FSD 구조 설계와 공용 레이아웃 템플릿화", highlight: "FSD", tag: "PLAZA · PERTINEO" },
+      { text: "FSD 구조 설계와 공용 레이아웃 템플릿화", tag: "PLAZA · PERTINEO" },
     ],
     icons: [
       "/icons/react.svg",
