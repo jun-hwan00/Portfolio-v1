@@ -206,6 +206,9 @@ export function ProjectSlideBody({ slide }: { slide: DetailSlideData }) {
         <h3 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
           {slide.heading}
         </h3>
+        {slide.type === "details" && slide.summary && (
+          <p className="mt-3 text-sm leading-relaxed text-gray">{slide.summary}</p>
+        )}
         {slide.type === "details" ? (
           <DetailsContent slide={slide} />
         ) : (
