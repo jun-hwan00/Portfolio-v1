@@ -9,13 +9,14 @@ export default function Home() {
     <main className="h-screen w-full snap-y snap-mandatory overflow-y-scroll">
       <IntroSection />
       <SkillsSection />
-      {projects.map((project) =>
+      {projects.map((project, projectIndex) =>
         project.slides.map((slide, slideIndex) => (
           <ProjectSlide
             key={`${project.slug}-${slideIndex}`}
             project={project}
             slide={slide}
             slideIndex={slideIndex}
+            projectNumber={projectIndex + 1}
           />
         ))
       )}
