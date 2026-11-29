@@ -6,7 +6,7 @@ const GITHUB_URL = "https://github.com/jun-hwan00";
 
 export default function TopBar() {
   return (
-    <div className="fixed right-6 top-5 z-40 flex items-center gap-4 sm:right-10">
+    <div className="fixed right-6 top-5 z-40 flex items-center gap-4 sm:right-10 print:hidden">
       <LanguageSwitcher />
 
       <a

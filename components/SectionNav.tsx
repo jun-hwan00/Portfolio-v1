@@ -71,7 +71,7 @@ export default function SectionNav() {
   return (
     <nav
       aria-label="섹션 이동"
-      className="fixed right-8 top-1/2 z-40 hidden -translate-y-1/2 md:block lg:right-12"
+      className="fixed right-8 top-1/2 z-40 hidden -translate-y-1/2 md:block lg:right-12 print:hidden"
     >
       <div className="relative flex flex-col gap-6">
         <div className="absolute left-0 top-1 bottom-1 w-1 overflow-hidden rounded-full bg-gray/20">

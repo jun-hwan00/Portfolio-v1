@@ -7,7 +7,7 @@ export default function IntroSection() {
       <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-5xl">
         안녕하세요,
         <br />
-        흐름을 이해하고 연결하는 개발자
+        흐름을 이해하고 <span className="text-blue">연결하는</span> 개발자
         <br />
         <span className="text-blue">장준환</span>입니다.
       </h1>

@@ -52,3 +52,40 @@
     animation: none;
   }
 }
+
+/* PDF 출력용 (/print) */
+@page {
+  size: 297mm 210mm;
+  margin: 0;
+}
+
+.print-page {
+  width: 297mm;
+  height: 210mm;
+  break-after: page;
+  page-break-after: always;
+}
+
+.print-doc section {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+
+@media print {
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* 인쇄 시 데스크톱(lg) 레이아웃 강제 */
+.print-doc .lg\:flex-row { flex-direction: row; }
+.print-doc .lg\:items-center { align-items: center; }
+.print-doc .lg\:items-start { align-items: flex-start; }
+.print-doc .lg\:w-1\/2 { width: 50%; }
+.print-doc .lg\:gap-14 { gap: 3.5rem; }
+.print-doc .lg\:gap-12 { gap: 3rem; }
+.print-doc .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.print-doc pre { white-space: pre-wrap; word-break: break-all; overflow: visible; }
