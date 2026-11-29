@@ -57,11 +57,11 @@ export const skills: Skill[] = [
       "현업 부서, 다른 직군과 소통하며 요구사항을 기능으로 옮깁니다.",
     evidence: [
       {
-        text: "미래인재센터·교수님 회의로 교칙 기준에 맞춘 리뉴얼",
+        text: "센터에 서비스를 제안하고, 요구사항을 Notion·Jira로 문서화",
         tag: "PERTINEO",
       },
       {
-        text: "PM·BE·디자이너와 협업해 모임 장소 추천 서비스 구현",
+        text: "주 단위 스크럼으로 진행 상황을 기록하고 작업을 구조화",
         tag: "PLAZA",
       },
     ],
