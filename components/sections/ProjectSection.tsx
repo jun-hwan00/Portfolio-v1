@@ -26,9 +26,9 @@ export default function ProjectSection({
   return (
     <section
       id={`project-${project.slug}`}
-      className="flex h-screen w-full snap-start flex-col justify-center px-6 py-20 sm:px-10 md:pr-48 lg:pl-24 lg:pr-56 xl:px-56"
+      className="flex h-screen w-full snap-start flex-col justify-center px-6 py-20 sm:px-10 md:pr-48 lg:pl-24 lg:pr-56 xl:px-48"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
         <p className="text-center text-2xl font-medium text-blue">
           프로젝트 상세
         </p>
