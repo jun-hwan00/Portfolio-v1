@@ -35,32 +35,22 @@ function SlideMedia({ image, code }: { image?: string; code?: string }) {
   );
 }
 
-function ProjectLinks({ project }: { project: Project }) {
-  if (!project.liveUrl && !project.repoUrl) return null;
+function ProjectBadge({ project, badge }: { project: Project; badge: string }) {
+  const className =
+    "mt-4 inline-flex items-center gap-1 rounded-full bg-blue/10 px-3 py-1 text-xs font-semibold text-blue";
+
+  if (!project.liveUrl) return <span className={className}>{badge}</span>;
 
   return (
-    <>
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm font-semibold text-neutral-900 underline underline-offset-4 transition-colors hover:text-blue"
-        >
-          배포 URL
-        </a>
-      )}
-      {project.repoUrl && (
-        <a
-          href={project.repoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm font-semibold text-neutral-900 underline underline-offset-4 transition-colors hover:text-blue"
-        >
-          GitHub
-        </a>
-      )}
-    </>
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noreferrer"
+      className={`${className} transition-colors hover:bg-blue/20`}
+    >
+      {badge}
+      <span aria-hidden>↗</span>
+    </a>
   );
 }
 
@@ -68,7 +58,7 @@ function OverviewMetrics({ slide }: { slide: OverviewSlide }) {
   if (!slide.metrics?.length) return null;
 
   return (
-    <div className="grid w-full grid-cols-3 gap-3 lg:w-1/2">
+    <div className="grid w-full grid-cols-3 gap-3">
       {slide.metrics.map((metric) => (
         <div
           key={metric.label}
@@ -109,11 +99,7 @@ export function ProjectOverview({
           {project.title}
         </h3>
 
-        {slide.badge && (
-          <span className="mt-4 inline-block rounded-full bg-blue/10 px-3 py-1 text-xs font-semibold text-blue">
-            {slide.badge}
-          </span>
-        )}
+        {slide.badge && <ProjectBadge project={project} badge={slide.badge} />}
         <p className="mt-4 text-sm leading-relaxed text-gray sm:text-base">
           {slide.summary}
         </p>
@@ -140,13 +126,22 @@ export function ProjectOverview({
           ))}
         </ul>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          {action}
-          <ProjectLinks project={project} />
-        </div>
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-block text-sm font-semibold text-neutral-900 underline underline-offset-4 transition-colors hover:text-blue"
+          >
+            GitHub
+          </a>
+        )}
       </div>
 
-      <OverviewMetrics slide={slide} />
+      <div className="flex w-full flex-col items-center gap-6 lg:w-1/2">
+        <OverviewMetrics slide={slide} />
+        {action}
+      </div>
     </div>
   );
 }

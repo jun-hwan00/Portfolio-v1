@@ -26,7 +26,7 @@ export default function ProjectSection({
   return (
     <section
       id={`project-${project.slug}`}
-      className="flex h-screen w-full snap-start flex-col justify-center gap-8 px-6 py-20 sm:px-10 lg:px-24"
+      className="flex h-screen w-full snap-start flex-col justify-center gap-8 px-6 py-20 sm:px-10 md:pr-48 lg:pl-24 lg:pr-60"
     >
       {projectNumber === 1 && (
         <p className="text-center text-2xl font-medium text-blue">
@@ -43,7 +43,7 @@ export default function ProjectSection({
             <button
               type="button"
               onClick={() => setIsDetailOpen(true)}
-              className="rounded-full bg-blue px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy"
+              className="w-full rounded-full bg-blue px-8 py-4 text-base font-semibold text-white shadow-lg shadow-blue/20 transition-colors hover:bg-navy sm:w-auto sm:min-w-64"
             >
               프로젝트 살펴보기 →
             </button>
