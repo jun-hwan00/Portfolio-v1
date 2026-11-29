@@ -202,7 +202,7 @@ const handleStart = () => {
         metrics: [
           { value: "6단계", label: "모임 생성 플로우" },
           { value: "FSD", label: "계층형 구조 설계" },
-          { value: "2건", label: "핵심 문제 해결" },
+          { value: "병렬 조회", label: "다중 장소 상세 Promise.all" },
         ],
       },
       {
