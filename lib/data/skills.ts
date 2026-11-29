@@ -38,12 +38,10 @@ export const skills: Skill[] = [
     evidence: [
       {
         text: "학교 공식 서비스 운영, 누적 이용자 700명 이상",
-        highlight: "700명 이상",
         tag: "PERTINEO",
       },
       {
         text: "인증 오류 해결로 인증 완료 전환율 47% → 61.7%",
-        highlight: "61.7%",
         tag: "PERTINEO",
       },
     ],
@@ -57,7 +55,7 @@ export const skills: Skill[] = [
       "현업 부서, 다른 직군과 소통하며 요구사항을 기능으로 옮깁니다.",
     evidence: [
       {
-        text: "센터에 서비스를 제안하고, 요구사항을 Notion·Jira로 문서화",
+        text: "서비스를 제안하고 요구사항 정의서로 기능 범위를 문서화",
         tag: "PERTINEO",
       },
       {

@@ -27,7 +27,7 @@ function SlideMedia({ image, code }: { image?: string; code?: string }) {
       )}
 
       {code && (
-        <pre className="overflow-x-auto rounded-2xl bg-neutral-900 p-5 text-[11px] leading-relaxed text-neutral-100 sm:text-xs">
+        <pre className="overflow-x-auto rounded-2xl bg-neutral-900 p-5 text-xs leading-relaxed text-neutral-100 sm:text-sm">
           <code>{code}</code>
         </pre>
       )}
@@ -148,7 +148,7 @@ export function ProjectOverview({
 
 function DetailsContent({ slide }: { slide: DetailsSlide }) {
   return (
-    <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-neutral-800">
+    <ul className="mt-6 space-y-3 text-base leading-relaxed text-neutral-800">
       {slide.details.map((detail) => (
         <li key={detail} className="flex gap-2">
           <span aria-hidden className="text-blue">
@@ -164,15 +164,15 @@ function DetailsContent({ slide }: { slide: DetailsSlide }) {
 function CaseBlock({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <p className="text-xs font-semibold tracking-wider text-gray">{label}</p>
-      <div className="mt-1 text-sm leading-relaxed text-neutral-800">{children}</div>
+      <p className="text-sm font-semibold tracking-wider text-gray">{label}</p>
+      <div className="mt-1 text-base leading-relaxed text-neutral-800">{children}</div>
     </div>
   );
 }
 
 function CaseContent({ slide }: { slide: CaseSlide }) {
   return (
-    <div className="mt-5 space-y-3.5">
+    <div className="mt-6 space-y-5">
       <CaseBlock label="문제">{slide.problem}</CaseBlock>
       <CaseBlock label="고민한 선택지">
         <ul className="space-y-1">
@@ -187,9 +187,9 @@ function CaseContent({ slide }: { slide: CaseSlide }) {
         </ul>
       </CaseBlock>
       <CaseBlock label="해결">{slide.solution}</CaseBlock>
-      <div className="rounded-xl bg-blue/5 px-4 py-3">
-        <p className="text-xs font-semibold tracking-wider text-blue">결과</p>
-        <p className="mt-1 text-sm font-medium text-neutral-900">{slide.result}</p>
+      <div className="rounded-xl bg-blue/5 px-5 py-4">
+        <p className="text-sm font-semibold tracking-wider text-blue">결과</p>
+        <p className="mt-1 text-base font-medium text-neutral-900">{slide.result}</p>
       </div>
     </div>
   );
@@ -203,11 +203,11 @@ export function ProjectSlideBody({ slide }: { slide: DetailSlideData }) {
   return (
     <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
       <div className={`w-full text-left ${hasMedia ? "lg:w-1/2" : "max-w-3xl"}`}>
-        <h3 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
+        <h3 className="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
           {slide.heading}
         </h3>
         {slide.type === "details" && slide.summary && (
-          <p className="mt-3 text-sm leading-relaxed text-gray">{slide.summary}</p>
+          <p className="mt-4 text-base leading-relaxed text-gray sm:text-lg">{slide.summary}</p>
         )}
         {slide.type === "details" ? (
           <DetailsContent slide={slide} />
