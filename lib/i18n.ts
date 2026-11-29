@@ -1,8 +1,8 @@
 import type { Language } from "@/lib/LanguageContext";
 
 export const headerText: Record<Language, { role: string; name: string }> = {
-  ko: { role: "프론트엔드 개발자", name: "장준환" },
-  en: { role: "Frontend Developer", name: "Jangjunhwan" },
+  ko: { role: "웹 서비스 개발자", name: "장준환" },
+  en: { role: "Web Service Developer", name: "Jangjunhwan" },
 };
 
 export const fixedSectionLabels: Record<

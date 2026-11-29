@@ -20,8 +20,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "프론트엔드 개발자 | 이름",
-  description: "프론트엔드 개발자 이름의 포트폴리오입니다.",
+  title: "장준환 | 웹 서비스 개발자 포트폴리오",
+  description: "기획부터 개발, 운영까지 서비스의 흐름을 함께하는 개발자 장준환의 포트폴리오입니다.",
 };
 
 export default function RootLayout({
