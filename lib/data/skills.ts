@@ -59,7 +59,7 @@ export const skills: Skill[] = [
         tag: "PERTINEO",
       },
       {
-        text: "주 단위 스크럼으로 진행 상황을 기록하고 작업을 구조화",
+        text: "다직군 협업에서 기획부터 배포까지 참여",
         tag: "PLAZA",
       },
     ],
