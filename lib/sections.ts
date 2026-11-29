@@ -24,9 +24,7 @@ export const sections: SectionMeta[] = [
 export const slideElementIds = [
   "intro",
   "skills",
-  ...projects.flatMap((project) =>
-    project.slides.map((_, index) => `project-${project.slug}-${index}`)
-  ),
+  ...projects.map((project) => `project-${project.slug}`),
   "contact",
 ];
 

@@ -15,3 +15,40 @@
   --font-sans: var(--font-pretendard);
   --font-mono: var(--font-geist-mono);
 }
+
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-from-right {
+  animation: slide-from-right 250ms ease-out;
+}
+
+.animate-slide-from-left {
+  animation: slide-from-left 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-from-right,
+  .animate-slide-from-left {
+    animation: none;
+  }
+}

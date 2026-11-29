@@ -5,8 +5,9 @@ import type {
   DetailsSlide,
   OverviewSlide,
   Project,
-  ProjectSlideData,
 } from "@/lib/data/projects";
+
+export type DetailSlideData = DetailsSlide | CaseSlide;
 
 function SlideMedia({ image, code }: { image?: string; code?: string }) {
   if (!image && !code) return null;
@@ -38,7 +39,7 @@ function ProjectLinks({ project }: { project: Project }) {
   if (!project.liveUrl && !project.repoUrl) return null;
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-4">
+    <>
       {project.liveUrl && (
         <a
           href={project.liveUrl}
@@ -59,51 +60,6 @@ function ProjectLinks({ project }: { project: Project }) {
           GitHub
         </a>
       )}
-    </div>
-  );
-}
-
-function OverviewContent({
-  slide,
-  project,
-}: {
-  slide: OverviewSlide;
-  project: Project;
-}) {
-  return (
-    <>
-      {slide.badge && (
-        <span className="mt-4 inline-block rounded-full bg-blue/10 px-3 py-1 text-xs font-semibold text-blue">
-          {slide.badge}
-        </span>
-      )}
-      <p className="mt-4 text-sm leading-relaxed text-gray sm:text-base">
-        {slide.summary}
-      </p>
-
-      <dl className="mt-5 space-y-1.5 text-sm">
-        <div className="flex gap-3">
-          <dt className="w-10 shrink-0 font-semibold text-neutral-900">역할</dt>
-          <dd className="text-neutral-700">{slide.role}</dd>
-        </div>
-        <div className="flex gap-3">
-          <dt className="w-10 shrink-0 font-semibold text-neutral-900">팀</dt>
-          <dd className="text-neutral-700">{slide.team}</dd>
-        </div>
-      </dl>
-
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {slide.stack.map((tech) => (
-          <li
-            key={tech}
-            className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700"
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
-
-      <ProjectLinks project={project} />
     </>
   );
 }
@@ -124,6 +80,73 @@ function OverviewMetrics({ slide }: { slide: OverviewSlide }) {
           <p className="mt-1 text-xs text-gray sm:text-sm">{metric.label}</p>
         </div>
       ))}
+    </div>
+  );
+}
+
+export function ProjectOverview({
+  project,
+  slide,
+  projectNumber,
+  action,
+}: {
+  project: Project;
+  slide: OverviewSlide;
+  projectNumber: number;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
+      <div className="w-full text-left lg:w-1/2">
+        <p className="text-sm font-medium text-blue">
+          프로젝트 {projectNumber}
+          <span className="text-gray">
+            {" "}
+            · {project.company} · {project.period}
+          </span>
+        </p>
+        <h3 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+          {project.title}
+        </h3>
+
+        {slide.badge && (
+          <span className="mt-4 inline-block rounded-full bg-blue/10 px-3 py-1 text-xs font-semibold text-blue">
+            {slide.badge}
+          </span>
+        )}
+        <p className="mt-4 text-sm leading-relaxed text-gray sm:text-base">
+          {slide.summary}
+        </p>
+
+        <dl className="mt-5 space-y-1.5 text-sm">
+          <div className="flex gap-3">
+            <dt className="w-10 shrink-0 font-semibold text-neutral-900">역할</dt>
+            <dd className="text-neutral-700">{slide.role}</dd>
+          </div>
+          <div className="flex gap-3">
+            <dt className="w-10 shrink-0 font-semibold text-neutral-900">팀</dt>
+            <dd className="text-neutral-700">{slide.team}</dd>
+          </div>
+        </dl>
+
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {slide.stack.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          {action}
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+
+      <OverviewMetrics slide={slide} />
     </div>
   );
 }
@@ -177,75 +200,25 @@ function CaseContent({ slide }: { slide: CaseSlide }) {
   );
 }
 
-interface ProjectSlideProps {
-  project: Project;
-  slide: ProjectSlideData;
-  slideIndex: number;
-  projectNumber: number;
-}
-
-export default function ProjectSlide({
-  project,
-  slide,
-  slideIndex,
-  projectNumber,
-}: ProjectSlideProps) {
-  const sectionId = `project-${project.slug}-${slideIndex}`;
-  const isFirstSlideOverall = projectNumber === 1 && slideIndex === 0;
-  const isOverview = slide.type === "overview";
+export function ProjectSlideBody({ slide }: { slide: DetailSlideData }) {
+  const image = slide.type === "details" ? slide.image : undefined;
+  const code = slide.codeSnippet?.code;
+  const hasMedia = Boolean(image || code);
 
   return (
-    <section
-      id={sectionId}
-      className="flex h-screen w-full snap-start flex-col justify-center gap-8 px-6 py-20 sm:px-10 lg:px-24"
-    >
-      {isFirstSlideOverall && (
-        <p className="text-center text-2xl font-medium text-blue">
-          프로젝트 상세
-        </p>
-      )}
-
-      <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
-        <div className="w-full text-left lg:w-1/2">
-          <p className="text-sm font-medium text-blue">
-            프로젝트 {projectNumber}
-            <span className="text-gray">
-              {" "}
-              · {project.company} · {project.period}
-            </span>
-          </p>
-
-          {isOverview ? (
-            <h3 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {project.title}
-            </h3>
-          ) : (
-            <>
-              <p className="mt-2 text-xs font-semibold tracking-wider text-gray">
-                {project.title} · {slide.category}
-              </p>
-              <h3 className="mt-1 text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
-                {slide.heading}
-              </h3>
-            </>
-          )}
-
-          {slide.type === "overview" && (
-            <OverviewContent slide={slide} project={project} />
-          )}
-          {slide.type === "details" && <DetailsContent slide={slide} />}
-          {slide.type === "case" && <CaseContent slide={slide} />}
-        </div>
-
-        {slide.type === "overview" ? (
-          <OverviewMetrics slide={slide} />
+    <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+      <div className={`w-full text-left ${hasMedia ? "lg:w-1/2" : "max-w-3xl"}`}>
+        <h3 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
+          {slide.heading}
+        </h3>
+        {slide.type === "details" ? (
+          <DetailsContent slide={slide} />
         ) : (
-          <SlideMedia
-            image={slide.type === "details" ? slide.image : undefined}
-            code={slide.codeSnippet?.code}
-          />
+          <CaseContent slide={slide} />
         )}
       </div>
-    </section>
+
+      <SlideMedia image={image} code={code} />
+    </div>
   );
 }
