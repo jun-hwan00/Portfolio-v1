@@ -10,6 +10,20 @@ import type {
 
 export type DetailSlideData = DetailsSlide | CaseSlide;
 
+/** 연속된 폰 화면은 한 줄로 묶고, 브라우저 화면은 하나씩 배치 */
+function groupImages(images: SlideImage[]) {
+  const groups: { frame: SlideImage["frame"]; images: SlideImage[] }[] = [];
+  for (const image of images) {
+    const last = groups[groups.length - 1];
+    if (image.frame === "phone" && last?.frame === "phone") {
+      last.images.push(image);
+    } else {
+      groups.push({ frame: image.frame, images: [image] });
+    }
+  }
+  return groups;
+}
+
 function SlideMedia({
   images,
   code,
@@ -21,9 +35,28 @@ function SlideMedia({
 
   return (
     <div className="slide-media flex w-full flex-col gap-6 lg:w-1/2">
-      {images?.map((image) => (
-        <ScreenshotFrame key={image.src} image={image} />
-      ))}
+      {groupImages(images ?? []).map((group) =>
+        group.frame === "phone" ? (
+          <div
+            key={group.images[0].src}
+            className="phone-row grid items-start justify-center gap-3"
+            style={{
+              gridTemplateColumns:
+                group.images.length >= 3
+                  ? "repeat(3, minmax(0, 1fr))"
+                  : `repeat(${group.images.length}, minmax(0, 220px))`,
+            }}
+          >
+            {group.images.map((image) => (
+              <ScreenshotFrame key={image.src} image={image} />
+            ))}
+          </div>
+        ) : (
+          group.images.map((image) => (
+            <ScreenshotFrame key={image.src} image={image} />
+          ))
+        ),
+      )}
 
       {code && (
         <pre className="overflow-x-auto rounded-2xl bg-neutral-900 p-5 text-xs leading-relaxed text-neutral-100 sm:text-[13px]">
@@ -140,7 +173,11 @@ export function ProjectOverview({
       </div>
 
       <div className="flex w-full flex-col items-center gap-6 lg:w-1/2">
-        <OverviewMetrics slide={slide} />
+        {slide.image ? (
+          <ScreenshotFrame image={slide.image} />
+        ) : (
+          <OverviewMetrics slide={slide} />
+        )}
         {action}
       </div>
     </div>

@@ -13,6 +13,8 @@ export interface SlideImage {
   caption: string;
   width: number;
   height: number;
+  /** browser: 웹 화면 틀, phone: 모바일 화면 틀, plain: 틀 없음 */
+  frame?: "browser" | "phone" | "plain";
   /** 강조 표시 영역 (이미지 기준 %) */
   highlight?: { x: number; y: number; w: number; h: number };
 }
@@ -25,7 +27,7 @@ export interface OverviewSlide {
   stack: string[];
   metrics?: ProjectMetric[];
   badge?: string;
-  image?: string;
+  image?: SlideImage;
 }
 
 export interface DetailsSlide {
@@ -254,11 +256,13 @@ const handleStart = () => {
           "dnd-kit",
           "Naver Maps",
         ],
-        metrics: [
-          { value: "6단계", label: "모임 생성 플로우" },
-          { value: "FSD", label: "계층형 구조 설계" },
-          { value: "병렬 조회", label: "다중 장소 상세 조회" },
-        ],
+        image: {
+          src: "/projects/plaza/poster.png",
+          caption: "PLAZA 서비스 소개",
+          width: 1600,
+          height: 900,
+          frame: "plain",
+        },
       },
       {
         type: "details",
@@ -274,6 +278,22 @@ const handleStart = () => {
           "서버 재조회 폴백 쿼리로 카카오톡 공유 링크 진입 시 빈 화면 문제 해결",
           "카카오톡 커스텀 템플릿 공유 연동",
         ],
+        images: [
+          {
+            src: "/projects/plaza/result.png",
+            caption: "추천 결과",
+            width: 378,
+            height: 651,
+            frame: "phone",
+          },
+          {
+            src: "/projects/plaza/course-map.png",
+            caption: "지도 코스 편집",
+            width: 383,
+            height: 656,
+            frame: "phone",
+          },
+        ],
       },
       {
         type: "details",
@@ -283,6 +303,50 @@ const handleStart = () => {
           "FSD(Feature-Sliced Design)로 pages · widgets · features · shared 계층을 나눠, 기능이 늘어도 서로 얽히지 않도록 설계",
           "화면 틀과 이전 · 다음 버튼은 공용 StepFormLayout이 담당하고, 각 단계 페이지는 제목 · 이동 핸들러 · 입력 폼만 전달",
           "다음 버튼 활성화 조건(isNextDisabled)도 단계마다 한 줄로 선언해, 단계를 추가하거나 순서를 바꿔도 레이아웃은 그대로 재사용",
+        ],
+        images: [
+          {
+            src: "/projects/plaza/step-name.png",
+            caption: "모임 이름",
+            width: 464,
+            height: 786,
+            frame: "phone",
+          },
+          {
+            src: "/projects/plaza/step-purpose.png",
+            caption: "모임 목적",
+            width: 461,
+            height: 799,
+            frame: "phone",
+          },
+          {
+            src: "/projects/plaza/step-day.png",
+            caption: "요일",
+            width: 461,
+            height: 798,
+            frame: "phone",
+          },
+          {
+            src: "/projects/plaza/step-time.png",
+            caption: "시간대",
+            width: 457,
+            height: 801,
+            frame: "phone",
+          },
+          {
+            src: "/projects/plaza/step-place-order.png",
+            caption: "장소 유형 · 순서",
+            width: 463,
+            height: 797,
+            frame: "phone",
+          },
+          {
+            src: "/projects/plaza/step-departure.png",
+            caption: "출발지",
+            width: 462,
+            height: 797,
+            frame: "phone",
+          },
         ],
         codeSnippet: {
           language: "tsx",
@@ -316,6 +380,16 @@ const handleStart = () => {
           "모임 ID로 서버에서 다시 조회하는 useMeetingDetail 쿼리를 추가하고, state가 있으면 그대로, 없으면 쿼리 결과로 대체",
         result:
           "공유 링크로 처음 들어오든 새로고침하든 같은 결과 화면을 볼 수 있게 됨",
+        images: [
+          {
+            src: "/projects/plaza/share.png",
+            caption: "공유 버튼으로 전달되는 결과 화면",
+            width: 307,
+            height: 536,
+            frame: "phone",
+            highlight: { x: 9.5, y: 85.5, w: 81, h: 10 },
+          },
+        ],
         codeSnippet: {
           language: "tsx",
           code: `const [searchParams] = useSearchParams();
@@ -342,6 +416,15 @@ const finalAllRecommendedRegions =
         solution:
           "입력 중에는 로컬 상태만 바뀌고, 항목을 추가 · 삭제할 때만 스토어와 동기화. 주소 검증은 입력 시점이 아니라 '다음' 버튼을 누를 때 한 번만 수행",
         result: "커서 튐과 글자 손실 없이 여러 출발지를 자연스럽게 입력",
+        images: [
+          {
+            src: "/projects/plaza/step-departure.png",
+            caption: "여러 출발지 입력 화면",
+            width: 462,
+            height: 797,
+            frame: "phone",
+          },
+        ],
       },
     ],
   },

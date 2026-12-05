@@ -21,6 +21,12 @@ function Highlight({ area }: { area: NonNullable<SlideImage["highlight"]> }) {
 
 export default function ScreenshotFrame({ image }: { image: SlideImage }) {
   const [isZoomed, setIsZoomed] = useState(false);
+  const frame = image.frame ?? "browser";
+  const frameClass = {
+    browser: "rounded-xl border border-neutral-200 shadow-md hover:shadow-lg",
+    phone: "rounded-2xl border border-neutral-200 shadow-md hover:shadow-lg",
+    plain: "rounded-2xl",
+  }[frame];
 
   useEffect(() => {
     if (!isZoomed) return;
@@ -40,13 +46,15 @@ export default function ScreenshotFrame({ image }: { image: SlideImage }) {
         type="button"
         onClick={() => setIsZoomed(true)}
         aria-label={`${image.caption} 크게 보기`}
-        className="block w-full overflow-hidden rounded-xl border border-neutral-200 bg-white text-left shadow-md transition-shadow hover:shadow-lg"
+        className={`block w-full cursor-zoom-in overflow-hidden bg-white text-left transition-shadow ${frameClass}`}
       >
-        <span className="flex items-center gap-1.5 border-b border-neutral-200 bg-neutral-100 px-3 py-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-        </span>
+        {frame === "browser" && (
+          <span className="flex items-center gap-1.5 border-b border-neutral-200 bg-neutral-100 px-3 py-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
+            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
+            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
+          </span>
+        )}
         <span className="relative block">
           <Image
             src={image.src}
@@ -59,9 +67,13 @@ export default function ScreenshotFrame({ image }: { image: SlideImage }) {
           {image.highlight && <Highlight area={image.highlight} />}
         </span>
       </button>
-      <figcaption className="mt-2 text-sm text-gray">
-        {image.caption}
-      </figcaption>
+      {frame !== "plain" && (
+        <figcaption
+          className={`mt-2 text-gray ${frame === "phone" ? "text-center text-xs" : "text-sm"}`}
+        >
+          {image.caption}
+        </figcaption>
+      )}
 
       {isZoomed && (
         <div

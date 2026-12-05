@@ -102,3 +102,6 @@
 .print-doc .slide-media figure img { max-height: 230px; object-fit: contain; object-position: top; }
 .print-doc .slide-media figcaption { margin-top: 4px; font-size: 11px; }
 .print-doc .slide-media pre { padding: 12px; font-size: 11px; }
+.print-doc .slide-media > .phone-row { grid-column: 1 / -1; }
+.print-doc .slide-media .phone-row img { max-height: 200px; }
+.print-doc .slide-media > figure:only-child { grid-column: 1 / -1; }
