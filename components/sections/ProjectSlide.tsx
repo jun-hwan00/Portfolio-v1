@@ -116,7 +116,7 @@ export function ProjectOverview({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
+    <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start lg:gap-14">
       <div className="w-full text-left lg:w-1/2">
         <p className="text-sm font-medium text-blue">
           프로젝트 {projectNumber}

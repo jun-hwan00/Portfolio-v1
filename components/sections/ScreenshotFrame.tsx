@@ -41,7 +41,7 @@ export default function ScreenshotFrame({ image }: { image: SlideImage }) {
   }, [isZoomed]);
 
   return (
-    <figure>
+    <figure className="w-full">
       <button
         type="button"
         onClick={() => setIsZoomed(true)}
