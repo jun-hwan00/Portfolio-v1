@@ -1,5 +1,6 @@
 export interface CodeSnippet {
   language: string;
+  filename?: string;
   code: string;
 }
 
@@ -94,6 +95,12 @@ export const projects: Project[] = [
           { value: "61.7%", label: "인증 완료 전환율" },
         ],
         badge: "경희대학교 공식 서비스 · pertineo.khu.ac.kr",
+        image: {
+          src: "/projects/pertineo/landing-hero.png",
+          caption: "메인 랜딩 페이지",
+          width: 1167,
+          height: 717,
+        },
       },
       {
         type: "details",
@@ -146,6 +153,7 @@ export const projects: Project[] = [
         ],
         codeSnippet: {
           language: "jsx",
+          filename: "InputPageLayout.jsx",
           code: `// 공통 영역은 레이아웃이, 각 단계는 입력 폼만 담당
 function InputPageLayout({ children }) {
   return (
@@ -180,6 +188,7 @@ function InputPageLayout({ children }) {
         result: "GA4 전후 비교 결과 인증 완료 전환율 약 47% → 61.7%",
         codeSnippet: {
           language: "jsx",
+          filename: "HeroContent.jsx",
           code: `// 인증 완료 시: 탭을 닫으면 사라지는 sessionStorage에 최소 정보만 기록
 sessionStorage.setItem("verifiedEmail", email);
 
@@ -350,6 +359,7 @@ const handleStart = () => {
         ],
         codeSnippet: {
           language: "tsx",
+          filename: "step1_1.tsx",
           code: `// 각 단계는 제목 · 이동 핸들러 · 입력 폼만 전달하고
 // 화면 틀과 이전 · 다음 버튼은 StepFormLayout이 담당
 <StepFormLayout
@@ -392,6 +402,7 @@ const handleStart = () => {
         ],
         codeSnippet: {
           language: "tsx",
+          filename: "step3.tsx",
           code: `const [searchParams] = useSearchParams();
 const meetingId = Number(searchParams.get("id")) || null;
 

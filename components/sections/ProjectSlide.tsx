@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import CodeBlock from "./CodeBlock";
 import ScreenshotFrame from "./ScreenshotFrame";
 import type {
   CaseSlide,
+  CodeSnippet,
   DetailsSlide,
   OverviewSlide,
   Project,
@@ -29,7 +31,7 @@ function SlideMedia({
   code,
 }: {
   images?: SlideImage[];
-  code?: string;
+  code?: CodeSnippet;
 }) {
   if (!images?.length && !code) return null;
 
@@ -58,11 +60,7 @@ function SlideMedia({
         ),
       )}
 
-      {code && (
-        <pre className="overflow-x-auto rounded-2xl bg-neutral-900 p-5 text-xs leading-relaxed text-neutral-100 sm:text-[13px]">
-          <code>{code}</code>
-        </pre>
-      )}
+      {code && <CodeBlock snippet={code} />}
     </div>
   );
 }
@@ -94,12 +92,12 @@ function OverviewMetrics({ slide }: { slide: OverviewSlide }) {
       {slide.metrics.map((metric) => (
         <div
           key={metric.label}
-          className="rounded-2xl border border-neutral-200 px-4 py-6 text-center"
+          className="rounded-2xl border border-neutral-200 px-4 py-3 text-center"
         >
-          <p className="text-2xl font-bold tracking-tight text-blue sm:text-3xl">
+          <p className="text-xl font-bold tracking-tight text-blue sm:text-2xl">
             {metric.value}
           </p>
-          <p className="mt-1 text-xs text-gray sm:text-sm">{metric.label}</p>
+          <p className="mt-0.5 text-xs text-gray">{metric.label}</p>
         </div>
       ))}
     </div>
@@ -173,11 +171,8 @@ export function ProjectOverview({
       </div>
 
       <div className="flex w-full flex-col items-center gap-6 lg:w-1/2">
-        {slide.image ? (
-          <ScreenshotFrame image={slide.image} />
-        ) : (
-          <OverviewMetrics slide={slide} />
-        )}
+        {slide.image && <ScreenshotFrame image={slide.image} />}
+        <OverviewMetrics slide={slide} />
         {action}
       </div>
     </div>
@@ -245,30 +240,37 @@ function CaseContent({ slide }: { slide: CaseSlide }) {
 
 export function ProjectSlideBody({ slide }: { slide: DetailSlideData }) {
   const images = slide.images;
-  const code = slide.codeSnippet?.code;
-  const hasMedia = Boolean(images?.length || code);
+  const code = slide.codeSnippet;
+  const hasImages = Boolean(images?.length);
+  const hasMedia = hasImages || Boolean(code);
+  // 화면 이미지와 코드가 함께 있으면 코드는 아래에 가로 전체 폭으로 배치
+  const codeBelow = hasImages && Boolean(code);
 
   return (
-    <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-      <div
-        className={`w-full text-left ${hasMedia ? "lg:w-1/2" : "max-w-3xl"}`}
-      >
-        <h3 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-[26px]">
-          {slide.heading}
-        </h3>
-        {slide.type === "details" && slide.summary && (
-          <p className="mt-3 text-[15px] leading-relaxed text-gray sm:text-base">
-            {slide.summary}
-          </p>
-        )}
-        {slide.type === "details" ? (
-          <DetailsContent slide={slide} />
-        ) : (
-          <CaseContent slide={slide} />
-        )}
+    <div className="flex w-full flex-col gap-8">
+      <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+        <div
+          className={`w-full text-left ${hasMedia ? "lg:w-1/2" : "max-w-3xl"}`}
+        >
+          <h3 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-[26px]">
+            {slide.heading}
+          </h3>
+          {slide.type === "details" && slide.summary && (
+            <p className="mt-3 text-[15px] leading-relaxed text-gray sm:text-base">
+              {slide.summary}
+            </p>
+          )}
+          {slide.type === "details" ? (
+            <DetailsContent slide={slide} />
+          ) : (
+            <CaseContent slide={slide} />
+          )}
+        </div>
+
+        <SlideMedia images={images} code={codeBelow ? undefined : code} />
       </div>
 
-      <SlideMedia images={images} code={code} />
+      {codeBelow && code && <CodeBlock snippet={code} />}
     </div>
   );
 }

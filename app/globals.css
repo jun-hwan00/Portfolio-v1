@@ -105,3 +105,10 @@
 .print-doc .slide-media > .phone-row { grid-column: 1 / -1; }
 .print-doc .slide-media .phone-row img { max-height: 200px; }
 .print-doc .slide-media > figure:only-child { grid-column: 1 / -1; }
+.print-doc .code-block pre { padding: 10px 14px; font-size: 11px; white-space: pre-wrap; word-break: break-all; }
+.print-doc .code-block figcaption { padding-top: 6px; padding-bottom: 6px; }
+/* 코드가 아래로 내려간 슬라이드도 한 페이지에 맞춤 */
+.print-doc .slide-media figure img { max-height: 190px; }
+.print-doc .slide-media .phone-row img { max-height: 135px; }
+.print-doc .code-block pre { font-size: 10px; line-height: 1.4; padding: 8px 14px; }
+.print-doc .print-page h3 { font-size: 22px; }
