@@ -41,7 +41,7 @@ export const skills: Skill[] = [
         tag: "PERTINEO",
       },
       {
-        text: "인증 오류 해결로 인증 완료 전환율 47% → 61.7%",
+        text: "서비스 장애 시 점검 모드 전환과 복구 대응",
         tag: "PERTINEO",
       },
     ],
