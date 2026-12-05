@@ -48,13 +48,6 @@ export default function ScreenshotFrame({ image }: { image: SlideImage }) {
         aria-label={`${image.caption} 크게 보기`}
         className={`block w-full cursor-zoom-in overflow-hidden bg-white text-left transition-shadow ${frameClass}`}
       >
-        {frame === "browser" && (
-          <span className="flex items-center gap-1.5 border-b border-neutral-200 bg-neutral-100 px-3 py-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-            <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
-          </span>
-        )}
         <span className="relative block">
           <Image
             src={image.src}
