@@ -8,6 +8,15 @@ export interface ProjectMetric {
   label: string;
 }
 
+export interface SlideImage {
+  src: string;
+  caption: string;
+  width: number;
+  height: number;
+  /** 강조 표시 영역 (이미지 기준 %) */
+  highlight?: { x: number; y: number; w: number; h: number };
+}
+
 export interface OverviewSlide {
   type: "overview";
   summary: string;
@@ -25,7 +34,7 @@ export interface DetailsSlide {
   heading: string;
   summary?: string;
   details: string[];
-  image?: string;
+  images?: SlideImage[];
   codeSnippet?: CodeSnippet;
 }
 
@@ -37,6 +46,7 @@ export interface CaseSlide {
   approach: string[];
   solution: string;
   result: string;
+  images?: SlideImage[];
   codeSnippet?: CodeSnippet;
 }
 
@@ -96,6 +106,20 @@ export const projects: Project[] = [
           "sessionStorage 기반 인증 상태 복원으로 재진입 시 인증 오류 해결, 인증 완료 전환율 약 47% → 61.7%",
           "반응형: 학생들의 사용 환경에 맞춰 모바일 · 태블릿 · 노트북 3가지 화면으로 구성",
         ],
+        images: [
+          {
+            src: "/projects/pertineo/analyzing.png",
+            caption: "자기소개서 분석 진행 화면",
+            width: 1607,
+            height: 815,
+          },
+          {
+            src: "/projects/pertineo/report.png",
+            caption: "분석 결과 리포트: 경쟁력과 3D 역량 평가",
+            width: 1600,
+            height: 1116,
+          },
+        ],
       },
       {
         type: "details",
@@ -108,6 +132,15 @@ export const projects: Project[] = [
           "레이아웃과 단계 분리: 헤더 · 제목 · 단계 이동 탭과 세션별 이동 제어는 공용 레이아웃(InputPageLayout)이 한 곳에서 책임지고, 인증 · 기업 · 이력 · 자소서 각 단계는 자기 입력 폼만 구현해 끼워 넣음",
           "폴더 구조 개편: PLAZA에서 FSD로 확인한 '역할별 분리' 원칙을 화면 단위로 확장해, 페이지 · 레이아웃 · 컴포넌트 단위로 나누고 수정 범위를 예측할 수 있게 정리",
           "효과: 서비스 운영 중 발생하는 추가 기능 요구와 UI 수정 요청을 해당 단계 폼이나 공용 레이아웃 한 곳에서 처리해, 다른 화면에 영향 없이 빠르게 반영",
+        ],
+        images: [
+          {
+            src: "/projects/pertineo/input-step.png",
+            caption:
+              "입력 화면: 제목 · 단계 탭 · 세션 타이머는 공용 레이아웃, 아래 폼만 단계별로 교체",
+            width: 1100,
+            height: 823,
+          },
         ],
         codeSnippet: {
           language: "jsx",
@@ -174,6 +207,27 @@ const handleStart = () => {
           "일괄 입력 개선: 처리 중 진행 UI와 형식 오류 안내를 더해 기다림과 실패 상황의 불편 해소",
           "인증 오류 개선 후 GA4로 전후 비교: 인증 완료 전환율 약 47% → 61.7%",
           "운영 성과(GA4): 누적 이용자 700명 이상 · 페이지 조회 1.7천 회 이상 · 평균 참여 시간 5분 30초 이상",
+        ],
+        images: [
+          {
+            src: "/projects/pertineo/landing.png",
+            caption: "랜딩 화면: 예시 리포트 버튼 (클릭 600회 이상)",
+            width: 1660,
+            height: 821,
+            highlight: { x: 33.6, y: 74.0, w: 11.0, h: 9.5 },
+          },
+          {
+            src: "/projects/pertineo/example-report.png",
+            caption: "예시 리포트 모달",
+            width: 1248,
+            height: 708,
+          },
+          {
+            src: "/projects/pertineo/bulk-input.png",
+            caption: "일괄 입력 모달",
+            width: 1052,
+            height: 711,
+          },
         ],
       },
     ],

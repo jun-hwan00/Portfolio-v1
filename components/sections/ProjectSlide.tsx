@@ -1,30 +1,29 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import ScreenshotFrame from "./ScreenshotFrame";
 import type {
   CaseSlide,
   DetailsSlide,
   OverviewSlide,
   Project,
+  SlideImage,
 } from "@/lib/data/projects";
 
 export type DetailSlideData = DetailsSlide | CaseSlide;
 
-function SlideMedia({ image, code }: { image?: string; code?: string }) {
-  if (!image && !code) return null;
+function SlideMedia({
+  images,
+  code,
+}: {
+  images?: SlideImage[];
+  code?: string;
+}) {
+  if (!images?.length && !code) return null;
 
   return (
-    <div className="flex w-full flex-col gap-4 lg:w-1/2">
-      {image && (
-        <div className="overflow-hidden rounded-2xl bg-neutral-50">
-          <Image
-            src={image}
-            alt=""
-            width={640}
-            height={400}
-            className="h-auto w-full object-cover"
-          />
-        </div>
-      )}
+    <div className="slide-media flex w-full flex-col gap-6 lg:w-1/2">
+      {images?.map((image) => (
+        <ScreenshotFrame key={image.src} image={image} />
+      ))}
 
       {code && (
         <pre className="overflow-x-auto rounded-2xl bg-neutral-900 p-5 text-xs leading-relaxed text-neutral-100 sm:text-[13px]">
@@ -106,7 +105,9 @@ export function ProjectOverview({
 
         <dl className="mt-5 space-y-1.5 text-sm">
           <div className="flex gap-3">
-            <dt className="w-10 shrink-0 font-semibold text-neutral-900">역할</dt>
+            <dt className="w-10 shrink-0 font-semibold text-neutral-900">
+              역할
+            </dt>
             <dd className="text-neutral-700">{slide.role}</dd>
           </div>
           <div className="flex gap-3">
@@ -161,11 +162,19 @@ function DetailsContent({ slide }: { slide: DetailsSlide }) {
   );
 }
 
-function CaseBlock({ label, children }: { label: string; children: ReactNode }) {
+function CaseBlock({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <div>
       <p className="text-xs font-semibold tracking-wider text-gray">{label}</p>
-      <div className="mt-1 text-[15px] leading-relaxed text-neutral-800">{children}</div>
+      <div className="mt-1 text-[15px] leading-relaxed text-neutral-800">
+        {children}
+      </div>
     </div>
   );
 }
@@ -189,25 +198,31 @@ function CaseContent({ slide }: { slide: CaseSlide }) {
       <CaseBlock label="해결">{slide.solution}</CaseBlock>
       <div className="rounded-xl bg-blue/5 px-5 py-4">
         <p className="text-xs font-semibold tracking-wider text-blue">결과</p>
-        <p className="mt-1 text-[15px] font-medium text-neutral-900">{slide.result}</p>
+        <p className="mt-1 text-[15px] font-medium text-neutral-900">
+          {slide.result}
+        </p>
       </div>
     </div>
   );
 }
 
 export function ProjectSlideBody({ slide }: { slide: DetailSlideData }) {
-  const image = slide.type === "details" ? slide.image : undefined;
+  const images = slide.images;
   const code = slide.codeSnippet?.code;
-  const hasMedia = Boolean(image || code);
+  const hasMedia = Boolean(images?.length || code);
 
   return (
     <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-      <div className={`w-full text-left ${hasMedia ? "lg:w-1/2" : "max-w-3xl"}`}>
+      <div
+        className={`w-full text-left ${hasMedia ? "lg:w-1/2" : "max-w-3xl"}`}
+      >
         <h3 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-[26px]">
           {slide.heading}
         </h3>
         {slide.type === "details" && slide.summary && (
-          <p className="mt-3 text-[15px] leading-relaxed text-gray sm:text-base">{slide.summary}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-gray sm:text-base">
+            {slide.summary}
+          </p>
         )}
         {slide.type === "details" ? (
           <DetailsContent slide={slide} />
@@ -216,7 +231,7 @@ export function ProjectSlideBody({ slide }: { slide: DetailSlideData }) {
         )}
       </div>
 
-      <SlideMedia image={image} code={code} />
+      <SlideMedia images={images} code={code} />
     </div>
   );
 }
