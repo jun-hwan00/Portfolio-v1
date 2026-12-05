@@ -19,7 +19,13 @@ function Highlight({ area }: { area: NonNullable<SlideImage["highlight"]> }) {
   );
 }
 
-export default function ScreenshotFrame({ image }: { image: SlideImage }) {
+export default function ScreenshotFrame({
+  image,
+  centerCaption = false,
+}: {
+  image: SlideImage;
+  centerCaption?: boolean;
+}) {
   const [isZoomed, setIsZoomed] = useState(false);
   const frame = image.frame ?? "browser";
   const frameClass = {
@@ -69,7 +75,7 @@ export default function ScreenshotFrame({ image }: { image: SlideImage }) {
       </button>
       {frame !== "plain" && (
         <figcaption
-          className={`mt-2 text-gray ${frame === "phone" ? "text-center text-xs" : "text-sm"}`}
+          className={`mt-2 text-gray ${frame === "phone" ? "text-center text-xs" : "text-sm"} ${centerCaption ? "text-center" : ""}`}
         >
           {image.caption}
         </figcaption>

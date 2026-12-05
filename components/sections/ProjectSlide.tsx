@@ -171,7 +171,7 @@ export function ProjectOverview({
       </div>
 
       <div className="flex w-full flex-col items-center gap-6 lg:w-1/2">
-        {slide.image && <ScreenshotFrame image={slide.image} />}
+        {slide.image && <ScreenshotFrame image={slide.image} centerCaption />}
         <OverviewMetrics slide={slide} />
         {action}
       </div>

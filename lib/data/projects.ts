@@ -97,7 +97,7 @@ export const projects: Project[] = [
         badge: "경희대학교 공식 서비스 · pertineo.khu.ac.kr",
         image: {
           src: "/projects/pertineo/landing-hero.png",
-          caption: "메인 랜딩 페이지",
+          caption: "<메인 랜딩 페이지>",
           width: 1167,
           height: 717,
         },
